@@ -1,0 +1,2 @@
+metric,control_mean,free_delivery_mean,mean_difference,relative_lift_pct,welch_p_value,ci_95_lower,ci_95_upper
+Night orders per assigned user,0.6501291742416994,0.74670584889563,0.0965766746539306,14.85499781894516,1.6609750493178304e-10,0.06696001601422456,0.12619333329363663
