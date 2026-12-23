@@ -15,13 +15,13 @@
 
 ---
 
-## 🚀 Project Links
+# 🚀 Project Links
 
 | Resource | Link |
 |---|---|
 | GitHub Repository | [View Source Code](https://github.com/sineka28/zippto-night-owl-analytics) |
-| Live Dashboard | [Open Interactive Dashboard](https://zippto-night-owl-analytics-srfxzf7vdoktdr6nzzyyj6.streamlit.app/) |
-| Final Project Report | [View Final Report (PDF)](docs/reports/zippto_night_owl_final_report.pdf) |
+| Live Streamlit Dashboard | [Open Interactive Dashboard](https://zippto-night-owl-analytics-srfxzf7vdoktdr6nzzyyj6.streamlit.app/) |
+| Final Project Report | [View Final Report (PDF)](https://github.com/sineka28/zippto-night-owl-analytics/blob/main/docs/reports/zippto_night_owl_final_report%20%281%29.pdf) |
 | CFO Decision Memo | [Read CFO Memo](docs/reports/cfo_memo.md) |
 | Python Analysis Notebook | [Open Analysis Notebook](01_data_quality_audit.ipynb) |
 | Analysis Queries | [View Calculation Documentation](docs/reports/analysis_queries.md) |
@@ -69,7 +69,7 @@ The challenge dataset contains 340,249 original order records and supporting cus
 
 The original data included duplicate records, inconsistent city names, mixed timestamp formats, test orders and refund transactions.
 
-The provided dataset was processed and analyzed in Google Colab. Raw challenge data is not redistributed in this repository.
+The challenge data was processed and analyzed in Google Colab. Raw challenge data is not redistributed in this repository.
 
 # 3. Analysis Definitions
 
@@ -270,7 +270,7 @@ To evaluate whether free delivery increased night-order frequency among randomly
 
 The experiment demonstrated a statistically significant increase in night-order frequency for the free-delivery group.
 
-However, the free-delivery group had lower observed contribution per assigned user than the control group.
+However, the free-delivery group had lower observed contribution per assigned user than the control group. This contribution comparison is descriptive; a separate statistical significance test is required before making causal claims about the financial difference.
 
 ### Weekly promotional trend
 
@@ -289,7 +289,7 @@ The corrected weekly analysis included all assigned users, including customers w
 
 The promotional lift declined during the observation period and approached zero in the final observed week.
 
-Weekly comparisons are descriptive and were not individually tested for statistical significance.
+Weekly comparisons are descriptive and were not individually tested for statistical significance. The declining trend does not independently prove a novelty effect.
 
 ### Supporting documents
 
@@ -319,4 +319,219 @@ The interactive dashboard was developed using Streamlit and Plotly.
 
 The city selector filters the city-level charts. Overall and experiment metrics remain all-city summaries.
 
-The deployed dashboard presents validated summary-level values embedded in the application rather than dynamically recalcul
+The deployed dashboard presents validated summary-level values embedded in the application rather than dynamically recalculating every metric from the full order-level datasets.
+
+**Dashboard source code:** [dashboard/app.py](dashboard/app.py)
+
+# M6 – CFO Decision Memo
+
+## Executive Recommendation
+
+**Continue night delivery selectively, optimize operations and delay full-scale expansion.**
+
+The analysis identifies two important findings:
+
+1. Free delivery significantly increased night-order frequency.
+2. Current night operations remained contribution-negative.
+
+### Key financial findings
+
+- Day contribution per order: ₹94.88.
+- Night contribution per order: -₹24.36.
+- Night AOV: ₹475.08.
+- Day AOV: ₹575.30.
+- Night refund rate: 2.72%.
+- Day refund rate: 1.81%.
+
+### Strategic recommendations
+
+1. Avoid blanket free-delivery promotions.
+2. Prioritize operational improvements in Bengaluru and Mumbai.
+3. Investigate rider costs and store utilization in Hyderabad and Gurugram.
+4. Improve night basket value.
+5. Monitor contribution per night order and customer repeat activity.
+6. Continue controlled experiments to measure sustainable incremental demand.
+
+**Complete CFO Decision Memo:** [Read the CFO Memo](docs/reports/cfo_memo.md)
+
+The CFO Decision Memo is also included in Section 9 of the final project report PDF.
+
+# M7 – AI Usage, Judgment and Validation
+
+AI-assisted tools supported parts of the project workflow, including code development, analytical exploration, statistical implementation, visualization and documentation.
+
+Generated code and conclusions were checked against the project analysis outputs.
+
+### Important analytical corrections
+
+- Exact duplicate rows were distinguished from repeated order IDs.
+- UTC timestamps were converted to IST before night/day classification.
+- Negative refund GMV was retained without reversing its sign again.
+- Night store costs were corrected to use store-night-level allocation.
+- Zero-order assigned customers were included in weekly experiment denominators.
+- Experiment assignment and order timestamps were checked.
+- Statistical significance was distinguished from financial sustainability.
+
+### Independent analytical judgment
+
+Business decisions were based on calculated results, validation checks and documented assumptions rather than automatically accepting AI-generated outputs.
+
+**Detailed documentation:** [AI Judgment Report](docs/reports/ai_judgment_report.md)
+
+---
+
+# 4. Final Business Insights
+
+The analysis leads to five central conclusions:
+
+1. Night delivery represented approximately 16.89% of delivered orders since launch.
+2. Night operations generated negative contribution of ₹24.36 per order.
+3. Bengaluru was the strongest night market among the four cities.
+4. Free delivery increased night-order frequency by 14.85%, but did not improve observed contribution per assigned user.
+5. Weekly promotional lift declined and approached zero in the final observed week.
+
+## Final Business Recommendation
+
+Zippto should not scale night delivery simply to maximize order volume.
+
+The business should focus on profitable incremental demand, operational efficiency, city-specific cost improvements and targeted promotional experimentation.
+
+---
+
+# 5. Repository Structure
+
+```text
+zippto-night-owl-analytics/
+│
+├── 01_data_quality_audit.ipynb
+│
+├── dashboard/
+│   └── app.py
+│
+├── docs/
+│   ├── data_cleaning_strategy.md
+│   ├── data_dictionary.md
+│   │
+│   └── reports/
+│       ├── ai_judgment_report.md
+│       ├── analysis_queries.md
+│       ├── business_answers.csv
+│       ├── business_questions_answers.md
+│       ├── cfo_memo.md
+│       ├── data_quality_report.csv
+│       ├── data_quality_report.md
+│       ├── experiment_readout.md
+│       ├── experiment_results.csv
+│       ├── experiment_statistics.csv
+│       ├── final_financial_orders_part1.csv
+│       ├── final_financial_orders_part2.csv
+│       ├── final_night_city_economics.csv
+│       ├── randomization_city_balance.csv
+│       ├── store_night_cost_audit.csv
+│       ├── unit_economics_report.md
+│       ├── weekly_experiment_corrected.csv
+│       ├── weekly_experiment_lift.csv
+│       └── zippto_night_owl_final_report (1).pdf
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+The detailed order-level financial output is split into two CSV files for GitHub storage.
+
+The analysis notebook contains the Python workflow. Supporting calculations, validation results and business interpretations are documented in the reports folder.
+
+---
+
+# 6. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Data processing and analysis |
+| Pandas | Data cleaning and aggregation |
+| NumPy | Numerical calculations |
+| SciPy | Statistical testing |
+| Streamlit | Interactive dashboard |
+| Plotly | Data visualization |
+| Google Colab | Analysis environment |
+| GitHub | Version control and documentation |
+
+---
+
+# 7. Running the Dashboard Locally
+
+### Prerequisites
+
+- Python 3.10 or later.
+- Git.
+
+### Clone the repository
+
+```bash
+git clone https://github.com/sineka28/zippto-night-owl-analytics.git
+cd zippto-night-owl-analytics
+```
+
+### Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Run the application
+
+```bash
+streamlit run dashboard/app.py
+```
+
+The dashboard will open at the local Streamlit address displayed in the terminal.
+
+---
+
+# 8. Analytical Limitations
+
+- The observation period does not establish long-term customer retention.
+- Weekly experiment comparisons are descriptive and were not individually tested for statistical significance.
+- Contribution differences between experiment groups were not separately tested for statistical significance.
+- Higher order frequency does not automatically establish higher profitability.
+- The analysis does not establish incremental profitability against a no-night-delivery counterfactual.
+- The dashboard presents validated summary-level figures rather than dynamically recalculating all metrics from the order-level datasets.
+- Financial conclusions depend on the supplied challenge cost assumptions.
+
+These limitations are considered when interpreting results and making business recommendations.
+
+---
+
+# 9. Final Project Deliverables
+
+| Milestone | Deliverable | Status |
+|---|---|---|
+| M1 | Data Quality Report | Completed |
+| M2 | Unit Economics Report | Completed |
+| M3 | Business Questions and Answers | Completed |
+| M4 | Experiment Readout | Completed |
+| M5 | Interactive Dashboard | Deployed |
+| M6 | CFO Decision Memo | Completed |
+| M7 | AI Judgment Report | Completed |
+
+---
+
+# 10. Final Conclusion
+
+The Zippto Night Owl Analytics project demonstrates that late-night delivery can generate meaningful customer demand, but that demand must be evaluated alongside its operational and financial costs.
+
+The free-delivery experiment increased night-order frequency by 14.85%, with strong statistical evidence. However, the current night operating model remained contribution-negative.
+
+The recommended strategy is selective continuation, improved operational efficiency and further controlled experimentation before full-scale expansion.
+
+**The objective is not simply to generate more orders. It is to generate sustainable incremental demand with positive contribution margins.**
+
+---
+
+**Project:** Zippto Night Owl Analytics  
+**Competition:** India AI Open 2026  
+**Track:** Data Analyst (Gen AI)  
+**Development:** Individual Project
+
+*Building evidence-based insights for better business decisions.*
