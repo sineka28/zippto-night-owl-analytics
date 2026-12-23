@@ -3,99 +3,206 @@
 
 **A data-driven investigation of Zippto's midnight-to-4 AM delivery experiment.**
 
-## Project Overview
+[![Project](https://img.shields.io/badge/Project-Data%20Analytics-blue)](https://github.com/sineka28/zippto-night-owl-analytics)
+[![Track](https://img.shields.io/badge/Track-Data%20Analyst-purple)](https://github.com/sineka28/zippto-night-owl-analytics)
+[![Status](https://img.shields.io/badge/Status-In%20Progress-orange)](https://github.com/sineka28/zippto-night-owl-analytics)
 
-Zippto, a 10-minute grocery delivery platform, introduced midnight-to-4 AM delivery across four cities. As part of the experiment, a randomly selected group of users received free delivery.
+---
 
-This project investigates whether late-night operations create sustainable business value or increase operational losses.
+## 1. Project Overview
 
-The analysis evaluates profitability, customer behaviour, operational performance and the impact of free delivery through data analytics and statistical experimentation.
+Zippto, a 10-minute grocery delivery platform, introduced midnight-to-4 AM delivery across four cities. As part of this initiative, a randomly selected group of users received free delivery.
 
-## Business Problem
+This project investigates whether late-night delivery operations generate sustainable business value or create additional operational losses.
+
+Using data analytics, SQL, Python and statistical experimentation, we evaluate profitability, customer behaviour, operational performance and the impact of free delivery.
+
+The ultimate objective is to develop evidence-based recommendations that help Zippto make informed business decisions about its late-night delivery strategy.
+
+## 2. Business Problem
 
 Zippto faces an important business decision:
 
 **Are late-night orders making or losing money?**
 
-The finance team is concerned about operational costs, while the growth team believes late-night delivery can improve customer engagement and retention.
+The finance team is concerned about operational expenses and contribution margins, while the growth team believes late-night delivery can improve customer engagement, ordering frequency and retention.
 
-Our objective is to evaluate both perspectives using evidence from the provided dataset.
+Our analysis aims to evaluate both perspectives using the provided business dataset.
 
-## Project Objectives
+Rather than looking at order volume alone, this project examines the relationship between revenue, discounts, refunds, operational costs and customer behaviour.
 
-- Evaluate late-night delivery profitability.
-- Analyse contribution margin across cities and time periods.
-- Understand customer ordering and repeat behaviour.
+## 3. Project Objectives
+
+- Evaluate the profitability of late-night delivery operations.
+- Calculate contribution margin across cities and hour bands.
+- Understand customer ordering patterns and repeat behaviour.
 - Compare night-time and daytime operational performance.
-- Measure the impact of free delivery using experiment data.
-- Develop actionable recommendations for business decision-makers.
+- Evaluate the impact of free delivery through experiment analysis.
+- Identify operational inefficiencies and financial risks.
+- Develop actionable, data-backed recommendations for business decision-makers.
 
-## Key Business Questions
+## 4. Dataset Overview
 
-The analysis addresses all 12 questions provided in the challenge:
+The challenge provides approximately 300,000 order records covering 16 weeks of operations.
 
-1. Total delivered orders after data cleaning.
-2. Net GMV by city since launch.
-3. Percentage of orders placed during night hours.
-4. Average order value during night and day.
-5. On-time delivery performance during night and day.
-6. Contribution margin per order during night and day.
-7. City with the most negative night contribution margin.
-8. Night-time customer repeat rate.
-9. Refund rate during night and day.
-10. Duplicate order rows removed.
-11. Raw records containing UTC timestamps.
-12. Free-delivery experiment performance compared with the control group.
+The dataset includes:
 
-## Technical Stack
+- Order transaction records.
+- Customer information.
+- Store information.
+- Rider information.
+- Experiment assignment data.
+- Rider operating costs by hour.
+- Store operating costs and packaging costs.
+
+The dataset also includes refund transactions, promotional discounts, timestamp variations and data-quality issues that require systematic investigation.
+
+**Data source:** Zippto Night Owl challenge dataset.
+
+The raw data will be preserved separately from the cleaned and transformed datasets to maintain reproducibility and auditability.
+
+## 5. Business Questions
+
+The analysis addresses all 12 questions provided in the challenge.
+
+1. **Delivered Orders:** How many delivered orders remain after applying the required data-cleaning rules across all 16 weeks?
+
+2. **Net GMV by City:** What is the net GMV for each city since launch, ranked from highest to lowest?
+
+3. **Night Order Share:** What percentage of orders since launch were placed between midnight and 4 AM?
+
+4. **Average Order Value:** How does the average order value compare between night and day orders since launch?
+
+5. **On-Time Delivery:** How does on-time delivery performance differ between night and day orders?
+
+6. **Contribution Margin:** What is the contribution margin per order for night and day operations after accounting for discounts, rider costs, packaging and night store operating costs?
+
+7. **City-Level Night Losses:** Which city has the most negative contribution margin per night order?
+
+8. **Night Repeat Rate:** Among customers with at least one night order since launch, what percentage placed two or more night orders?
+
+9. **Refund Rate:** How does refunded GMV as a percentage of GMV compare between night and day orders?
+
+10. **Duplicate Records:** How many duplicate order rows were identified and removed?
+
+11. **UTC Timestamps:** How many raw records contain timestamps recorded in UTC?
+
+12. **Free-Delivery Experiment:** How do night orders per assigned user compare between the free-delivery and control groups since launch, and what is the percentage lift?
+
+Each question will have a documented answer, supporting calculation and corresponding SQL query or reproducible analytical code.
+
+## 6. Analytical Methodology
+
+### 6.1 Data Quality and Preparation
+
+Data quality is the foundation of this project.
+
+The cleaning process will cover:
+
+- Duplicate order identification and removal.
+- City spelling standardisation.
+- UTC and IST timestamp identification and conversion.
+- Test-order identification and exclusion.
+- Refund transaction identification and correct treatment.
+- Delivered-order filtering.
+- Missing-value and inconsistent-record investigation.
+- Before-and-after data quality reporting.
+
+Every identified issue will be documented with the number of affected records, the correction applied and its impact on the final dataset.
+
+### 6.2 Business and Financial Analysis
+
+We will evaluate the financial performance of late-night delivery operations using:
+
+- Gross Merchandise Value (GMV).
+- Net GMV after refunds.
+- Net revenue after discounts, based on the challenge's cost definitions.
+- Average Order Value (AOV).
+- Rider cost per order.
+- Packaging cost per order.
+- Night store operating costs.
+- Contribution margin per order.
+
+Contribution margin will be evaluated across cities and hour bands.
+
+Fixed night store costs will also account for store-nights with zero orders, ensuring that operational expenses are not overlooked.
+
+The objective is to identify whether night operations are margin-positive or margin-negative and determine the major drivers of profitability.
+
+### 6.3 Customer Behaviour Analysis
+
+Customer behaviour will be investigated through:
+
+- Night versus day ordering patterns.
+- Customer ordering frequency.
+- Night-time repeat rate.
+- Customer engagement after the launch.
+- Ordering behaviour across different cities.
+- Potential changes in daytime ordering among night-time customers.
+
+### 6.4 Experiment Analysis
+
+A controlled experiment was conducted in which randomly selected users received free delivery.
+
+The analysis will compare the free-delivery and control groups.
+
+Key evaluation areas:
+
+- Randomisation balance checks.
+- Night orders per assigned user.
+- Conversion rate.
+- Customer ordering frequency.
+- Average Order Value.
+- Contribution margin.
+- Percentage lift between experiment groups.
+- Statistical significance.
+- Confidence intervals.
+- Week-by-week treatment effects and novelty-effect investigation.
+
+The objective is to determine whether free delivery creates meaningful incremental demand and whether that demand is financially sustainable.
+
+## 7. Business Intelligence Dashboard
+
+An interactive dashboard will be developed to present the most important business metrics in an accessible format.
+
+### Key Dashboard Metrics
+
+- Total delivered orders.
+- GMV and net GMV.
+- Average Order Value.
+- Contribution margin per order.
+- Night and day order distribution.
+- Customer repeat rate.
+- On-time delivery percentage.
+- Refund rate.
+- Free-delivery experiment performance.
+
+### Interactive Filters
+
+Users will be able to explore the analysis using:
+
+- City.
+- Hour band.
+- Week.
+- Experiment group.
+
+The dashboard will support detailed comparisons and drill-down analysis to help business decision-makers identify operational and financial trends.
+
+## 8. Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | Python | Data processing and analysis |
-| Pandas & NumPy | Data cleaning and transformation |
-| SQL | Business analysis and metric calculations |
+| Pandas | Data cleaning and transformation |
+| NumPy | Numerical operations |
+| SQL | Business questions and metric calculations |
 | Statistical Methods | Experiment evaluation |
 | Google Colab | Development environment |
 | Streamlit | Interactive dashboard |
 | Plotly | Data visualisation |
 | GitHub | Version control and documentation |
 
-## Analytical Methodology
-
-### 1. Data Quality and Preparation
-- Duplicate identification and removal.
-- City name standardisation.
-- Timestamp and timezone validation.
-- Test-order identification.
-- Refund transaction handling.
-- Delivered-order filtering.
-- Before-and-after data quality reporting.
-
-### 2. Business and Financial Analysis
-- GMV and net revenue analysis.
-- Average order value.
-- Rider and packaging costs.
-- Night store operating costs.
-- Contribution margin by city and hour band.
-
-### 3. Experiment Analysis
-- Randomisation validation.
-- Free-delivery versus control comparison.
-- Customer conversion and ordering frequency.
-- Average order value and contribution margin.
-- Statistical significance and confidence intervals.
-- Week-by-week novelty effect analysis.
-
-### 4. Business Intelligence Dashboard
-An interactive dashboard will provide insights into:
-- Orders and GMV.
-- Average order value.
-- Contribution margin per order.
-- Customer repeat rate.
-- On-time delivery performance.
-- City, week, hour-band and experiment-group comparisons.
-
-## Repository Structure
+## 9. Repository Structure
 
 ```text
 zippto-night-owl-analytics/
@@ -125,49 +232,95 @@ zippto-night-owl-analytics/
 │   └── cfo_memo.pdf
 │
 ├── tests/
+│
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
 
-## Project Deliverables
+*The repository structure may be refined as implementation progresses.*
+
+## 10. Project Deliverables
+
+The final submission will include:
 
 - Reproducible data-cleaning and analysis notebooks.
+- Complete data-quality audit documentation.
 - SQL queries answering all 12 business questions.
+- Business and financial analysis.
 - Statistical experiment evaluation.
-- Interactive business dashboard.
+- Interactive business intelligence dashboard.
 - Final analytical report.
 - One-page CFO decision memo.
-- Documentation of AI usage and validation.
+- AI usage and validation documentation.
+- Project setup and reproducibility instructions.
 
-## Project Status
+## 11. AI Usage and Validation
 
-**Current phase:** Repository and project setup.
+AI-assisted tools may support code development, analytical exploration and documentation.
+
+However, all important outputs will be independently validated.
+
+Our approach will document:
+
+- Where AI assisted the development process.
+- How generated code and analytical results were checked.
+- What errors or limitations were identified.
+- How incorrect outputs were corrected.
+- Where independent analytical judgement was necessary.
+
+The objective is to use AI responsibly while maintaining analytical accuracy and transparency.
+
+## 12. Project Status
+
+**Current Phase:** Project Setup and Documentation
 
 | Milestone | Status |
 |---|---|
 | GitHub repository creation | Completed |
-| Project documentation | In Progress |
+| Project README documentation | Completed |
 | Dataset inspection | Pending |
 | Data quality audit | Pending |
-| Business analysis | Pending |
+| Data cleaning and transformation | Pending |
+| Business and financial analysis | Pending |
 | Experiment evaluation | Pending |
-| Dashboard development | Pending |
-| Final report | Pending |
+| SQL business questions | Pending |
+| Interactive dashboard | Pending |
+| Final analytical report | Pending |
+| CFO decision memo | Pending |
+| Final validation and submission | Pending |
 
-## Reproducibility
+*Project status will be updated as each milestone is completed and validated.*
 
-The project will include the required source code, documented methodology, dependencies and instructions to reproduce the analysis.
+## 13. Reproducibility and Data Integrity
 
-All reported metrics and business conclusions will be validated against the cleaned dataset and corresponding analytical queries.
+Reproducibility and analytical transparency are essential to this project.
 
-## Final Objective
+The repository will maintain:
 
-To deliver an evidence-based business assessment that helps Zippto determine whether its late-night delivery operations should be continued, modified or expanded.
+- Documented data-cleaning decisions.
+- Reproducible analytical workflows.
+- Corresponding SQL queries.
+- Consistent metric definitions.
+- Validation checks for important calculations.
+- Clearly documented assumptions and limitations.
+
+All reported metrics and business conclusions will be traceable to the processed dataset and supporting code.
+
+Raw data will be maintained separately and will not be modified during analysis.
+
+## 14. Final Objective
+
+To deliver a comprehensive, evidence-based business assessment that helps Zippto determine whether its late-night delivery operations should be continued, modified or expanded.
+
+The final recommendation will consider both financial sustainability and customer growth rather than relying on order volume alone.
 
 ---
 
 **Project:** Zippto Night Owl Analytics  
-**Track:** Data Analyst (Gen AI)  
 **Competition:** India AI Open 2026  
-**Development:** Individual Project
+**Track:** Data Analyst (Gen AI)  
+**Development:** Individual Project  
+**Repository:** [GitHub - Zippto Night Owl Analytics](https://github.com/sineka28/zippto-night-owl-analytics)
+
+**Building data-driven insights for better business decisions.**
