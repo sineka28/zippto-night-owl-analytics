@@ -2,82 +2,104 @@
 
 ### Evaluating Late-Night Delivery Profitability, Customer Behaviour and Business Growth
 
-A data-driven investigation of Zippto's midnight-to-4 AM delivery experiment across Bengaluru, Mumbai, Gurugram and Hyderabad.
+**A data-driven investigation of Zippto's midnight-to-4 AM delivery experiment across four Indian cities.**
+
+[![Project](https://img.shields.io/badge/Project-Data%20Analytics-blue)](https://github.com/sineka28/zippto-night-owl-analytics)
+[![Track](https://img.shields.io/badge/Track-Data%20Analyst-purple)](https://github.com/sineka28/zippto-night-owl-analytics)
+[![Dashboard](https://img.shields.io/badge/Dashboard-Live-success)](https://zippto-night-owl-analytics-srfxzf7vdoktdr6nzzyyj6.streamlit.app/)
 
 **Competition:** India AI Open 2026  
-**Track:** Data Analyst  
-**Project Type:** Individual Analytics Project  
-**Analysis Period:** 28 September – 22 November 2026
+**Track:** Data Analyst (Gen AI)  
+**Development:** Individual Project  
+**Analysis Period:** 28 September 2026 – 22 November 2026
 
 ---
 
-## 🚀 Live Dashboard
+## 🚀 Live Project Links
 
-**Explore the interactive dashboard:**
-
-[🌐 Open Zippto Night Owl Analytics Dashboard](https://zippto-night-owl-analytics-srfxzf7vdoktdr6nzzyyj6.streamlit.app/)
-
-The dashboard presents business performance, city-level profitability, free-delivery experiment findings and night store cost allocation.
+| Resource | Link |
+|---|---|
+| GitHub Repository | [Open Source Code and Documentation](https://github.com/sineka28/zippto-night-owl-analytics) |
+| Live Streamlit Dashboard | [Open Interactive Dashboard](https://zippto-night-owl-analytics-srfxzf7vdoktdr6nzzyyj6.streamlit.app/) |
+| Final Project Report (PDF) | [View Final Report](https://github.com/sineka28/zippto-night-owl-analytics/blob/main/docs/reports/zippto_night_owl_final_report.pdf) |
+| CFO Decision Memo | [Read CFO Memo](docs/reports/cfo_memo.md) |
+| Analysis Notebook | [Open Python Notebook](01_data_quality_audit.ipynb) |
 
 ---
 
 ## 1. Project Overview
 
-Zippto, a 10-minute grocery delivery platform, introduced midnight-to-4 AM delivery across four cities. A randomly selected group of customers received free delivery as part of an experiment.
+Zippto, a 10-minute grocery delivery platform, introduced midnight-to-4 AM delivery across four cities: Bengaluru, Mumbai, Gurugram and Hyderabad.
 
-The central business question is:
+A randomly selected group of customers received free delivery as part of a promotional experiment.
 
-**Does late-night delivery create sustainable business value, or does it increase operational losses?**
+This project investigates whether late-night delivery generates sustainable business value or creates additional operational losses.
 
-This project evaluates the initiative using data cleaning, business analytics, financial calculations, customer behaviour analysis, statistical experimentation and interactive visualization.
+Using Python, Pandas, statistical methods and interactive visualization, the analysis evaluates:
 
-The objective is to help business decision-makers understand both demand growth and financial sustainability.
+- Night and daytime delivery performance.
+- City-level financial performance.
+- Customer ordering and repeat behaviour.
+- Delivery costs and contribution margins.
+- The impact of free delivery on night-order frequency.
+- The financial sustainability of night operations.
 
-## 2. Business Objectives
+**Central business question: Does increasing late-night order volume create profitable incremental demand?**
 
-- Evaluate night and daytime delivery performance.
-- Calculate net GMV and contribution margins.
-- Identify city-level profitability differences.
-- Analyse night customer repeat behaviour.
-- Evaluate the impact of free delivery.
-- Investigate operational costs and refund patterns.
-- Provide evidence-based recommendations for business decisions.
+## 2. Dataset Overview
 
-## 3. Dataset Overview
+The challenge dataset contains 340,249 original order records and supporting customer, store, rider and experiment information.
 
-The challenge dataset contains 340,249 original order records and supporting information covering approximately 16 weeks.
-
-### Source files
+### Datasets used
 
 | Dataset | Purpose |
 |---|---|
-| orders.csv | Order transactions |
-| customers.csv | Customer information |
-| stores.csv | Store details and night enablement |
-| riders.csv | Rider information |
-| experiment_assignment.csv | Randomized experiment assignments |
-| cost_rider_by_hour.csv | Hourly rider costs |
-| cost_sheet.json | Financial assumptions |
+| `orders.csv` | Order transactions |
+| `customers.csv` | Customer information |
+| `stores.csv` | Store details and night enablement |
+| `riders.csv` | Rider information |
+| `experiment_assignment.csv` | Randomized experiment groups |
+| `cost_rider_by_hour.csv` | Hourly rider operating costs |
+| `cost_sheet.json` | Financial assumptions |
 
-The analysis addresses duplicate records, test orders, inconsistent city names, UTC timestamps, refunds and operational cost allocation.
+The raw dataset included duplicate records, inconsistent city names, mixed timestamp formats, test orders and refund transactions.
 
-## 4. Data Cleaning and Quality
+## 3. Analysis Definitions
 
-The data quality process included:
+- **Night:** Orders placed between 00:00 and 03:59 IST.
+- **Day:** Orders placed during all other hours.
+- **Since launch:** Orders placed on or after 28 September 2026, 00:00 IST.
+- **Delivered orders:** Valid delivered orders after the specified cleaning rules.
+- **Refund GMV:** Refund transactions represented as negative GMV.
 
-- Duplicate order identification and removal.
-- Test-order exclusion.
-- City name standardization.
-- UTC-to-IST timestamp conversion.
-- Refund reconciliation.
-- Delivered-order validation.
-- Final duplicate verification.
+The analysis uses standardized IST timestamps and cleaned city names.
 
-### Final data quality results
+---
+
+# PROJECT DELIVERABLES
+
+## M1 – Data Quality and Cleaning
+
+### Objective
+
+To inspect, standardize, clean and validate the supplied dataset before business analysis.
+
+### Cleaning procedures
+
+1. Identified repeated order IDs and removed duplicate records.
+2. Excluded test orders.
+3. Standardized inconsistent city names.
+4. Converted UTC timestamps to Asia/Kolkata time.
+5. Reconciled refund transactions with original delivered orders.
+6. Validated the final cleaned dataset.
+
+### Data quality results
 
 | Metric | Result |
 |---|---:|
 | Original raw rows | 340,249 |
+| Exact duplicate rows | 1,127 |
+| Repeated order IDs | 3,685 |
 | Duplicate order rows removed | 3,685 |
 | Test orders excluded | 917 |
 | Final cleaned rows | 335,647 |
@@ -85,61 +107,56 @@ The data quality process included:
 | Raw UTC-stamped rows | 102,224 |
 | Remaining duplicate order IDs | 0 |
 
-The 1,127 exact duplicate rows were a subset of the 3,685 repeated order IDs and were not counted again.
+**Important:** The 1,127 exact duplicate rows were a subset of the 3,685 repeated order IDs. They were not counted again.
 
-## 5. Business Analysis – 12 Questions
+### Final cleaned status distribution
 
-The project answers all 12 business questions provided in the challenge.
-
-### Key findings
-
-| Business Metric | Result |
+| Status | Rows |
 |---|---:|
-| Delivered orders after cleaning, all 16 weeks | 316,981 |
-| Night order share since launch | 16.89% |
-| Night AOV | ₹475.08 |
-| Day AOV | ₹575.30 |
-| Night on-time delivery | 80.31% |
-| Day on-time delivery | 66.58% |
-| Night contribution per order | -₹24.36 |
-| Day contribution per order | ₹94.88 |
-| Night repeat rate | 85.72% |
-| Night refund rate | 2.72% |
-| Day refund rate | 1.81% |
-| Duplicate rows removed | 3,685 |
-| Raw UTC-stamped rows | 102,224 |
+| Delivered | 316,981 |
+| Refunded | 10,005 |
+| Cancelled | 8,661 |
+| **Total** | **335,647** |
 
-### Net GMV by city
+**Detailed documentation:**
+- [Data Quality Report](docs/reports/data_quality_report.md)
+- [Data Quality CSV](docs/reports/data_quality_report.csv)
+- [Data Cleaning Strategy](docs/data_cleaning_strategy.md)
+- [Data Dictionary](docs/data_dictionary.md)
 
-| City | Net GMV |
+## M2 – Night Delivery Unit Economics
+
+### Objective
+
+To determine whether night delivery operations are financially sustainable compared with daytime operations.
+
+### Financial assumptions
+
+| Component | Assumption |
 |---|---:|
-| Bengaluru | ₹32,123,771.74 |
-| Mumbai | ₹29,164,027.49 |
-| Gurugram | ₹17,017,372.66 |
-| Hyderabad | ₹16,815,852.52 |
+| Gross margin on goods | 22% |
+| Packaging cost per order | ₹7 |
+| Night store cost per store per night | ₹2,300 |
+| Rider cost | Varies by delivery hour |
 
-Bengaluru generated the highest net GMV since launch.
+Net revenue is calculated as:
 
-## 6. Unit Economics
+`Net Revenue = 22% × (GMV − Discount) + Delivery Fee`
 
-The financial analysis follows the supplied challenge cost assumptions.
-
-- Gross margin on goods: 22%.
-- Packaging cost per order: ₹7.
-- Night store cost per store per night: ₹2,300.
-- Rider costs vary by delivery hour.
+Contribution is calculated after deducting rider costs, packaging costs and applicable night store costs.
 
 Fixed night store costs were allocated at the individual store-night level.
 
-### Day vs Night contribution
+### Day vs Night financial performance
 
 | Metric | Day | Night |
 |---|---:|---:|
 | Delivered orders | 144,383 | 29,343 |
 | Total contribution | ₹13,699,481.55 | -₹714,893.05 |
 | Contribution per order | ₹94.88 | -₹24.36 |
+| Average Order Value | ₹575.30 | ₹475.08 |
 
-### Night store cost validation
+### Night store cost allocation audit
 
 | Metric | Result |
 |---|---:|
@@ -147,25 +164,72 @@ Fixed night store costs were allocated at the individual store-night level.
 | Calendar nights | 56 |
 | Eligible store-nights | 896 |
 | Total fixed store cost | ₹2,060,800 |
-| Zero-order store-nights | 0 |
+| Store-nights with orders | 896 |
+| Store-nights without orders | 0 |
 | Unallocated zero-order cost | ₹0 |
 
-The total allocated fixed store cost matched the expected cost.
+The allocated store cost was reconciled against the expected fixed cost of ₹2,060,800.
 
 ### City-level night profitability
 
-| City | Night Orders | Contribution per Order |
+| City | Night Orders | Contribution per Night Order |
 |---|---:|---:|
 | Bengaluru | 10,070 | -₹4.69 |
 | Mumbai | 8,973 | -₹12.34 |
 | Gurugram | 5,239 | -₹53.49 |
 | Hyderabad | 5,061 | -₹54.67 |
 
-Hyderabad recorded the most negative night contribution per order, while Bengaluru was closest to profitability.
+Bengaluru was closest to night profitability, while Hyderabad recorded the most negative contribution per night order.
 
-## 7. Free-Delivery Experiment
+**Detailed documentation:**
+- [Unit Economics Report](docs/reports/unit_economics_report.md)
+- [Night City Economics](docs/reports/final_night_city_economics.csv)
+- [Store-Night Cost Audit](docs/reports/store_night_cost_audit.csv)
 
-The experiment compared randomly assigned control and free-delivery customers.
+## M3 – Business Questions and Answers
+
+All 12 challenge business questions were analysed.
+
+| Question | Result |
+|---|---|
+| Q1 – Cleaned delivered orders | 316,981 |
+| Q2 – Highest net GMV city | Bengaluru |
+| Q3 – Night order share | 16.89% |
+| Q4 – Night AOV | ₹475.08 |
+| Q4 – Day AOV | ₹575.30 |
+| Q5 – Night on-time delivery | 80.31% |
+| Q5 – Day on-time delivery | 66.58% |
+| Q6 – Night contribution per order | -₹24.36 |
+| Q6 – Day contribution per order | ₹94.88 |
+| Q7 – Worst night contribution city | Hyderabad |
+| Q8 – Night repeat rate | 85.72% |
+| Q9 – Night refund rate | 2.72% |
+| Q9 – Day refund rate | 1.81% |
+| Q10 – Duplicate rows removed | 3,685 |
+| Q11 – Raw UTC-stamped rows | 102,224 |
+| Q12 – Free-delivery frequency lift | 14.85% |
+
+### Net GMV by city since launch
+
+| Rank | City | Net GMV |
+|---:|---|---:|
+| 1 | Bengaluru | ₹32,123,771.74 |
+| 2 | Mumbai | ₹29,164,027.49 |
+| 3 | Gurugram | ₹17,017,372.66 |
+| 4 | Hyderabad | ₹16,815,852.52 |
+
+**Detailed documentation:**
+- [Business Questions and Answers](docs/reports/business_questions_answers.md)
+- [Machine-readable Business Answers](docs/reports/business_answers.csv)
+- [Analysis Queries](docs/reports/analysis_queries.md)
+
+## M4 – Free-Delivery Experiment Readout
+
+### Objective
+
+To evaluate whether free delivery increased night-order frequency among randomly assigned customers and whether the additional demand improved financial performance.
+
+### Experiment group comparison
 
 | Metric | Control | Free Delivery |
 |---|---:|---:|
@@ -174,91 +238,157 @@ The experiment compared randomly assigned control and free-delivery customers.
 | Night orders | 13,589 | 15,754 |
 | Night orders per assigned user | 0.6501 | 0.7467 |
 | Night conversion | 21.18% | 21.53% |
+| Day orders per assigned user | 3.4213 | 3.4539 |
+| Night AOV | ₹474.54 | ₹475.54 |
+| Day AOV | ₹574.03 | ₹576.54 |
+| Contribution per assigned user | ₹316.41 | ₹301.97 |
+| Night contribution per assigned user | -₹7.26 | -₹26.69 |
 
-### Statistical results
+### Statistical findings
 
 | Measure | Result |
 |---|---:|
-| Relative lift | 14.85% |
+| Relative lift in night-order frequency | 14.85% |
 | Mean difference | 0.0966 orders per assigned user |
 | Welch's t-test p-value | 1.66 × 10⁻¹⁰ |
-| 95% confidence interval | 0.067–0.126 |
+| 95% confidence interval | 0.06696–0.12619 |
 | City randomization balance p-value | 0.4925 |
 
-The free-delivery group demonstrated a statistically significant increase in night-order frequency.
+The experiment demonstrates a statistically significant increase in night-order frequency for the free-delivery group.
 
-However, the group had lower observed contribution per assigned user than the control group.
+However, observed contribution per assigned user was lower in the free-delivery group.
 
-The weekly promotional lift declined over the observation period and approached zero in the final week.
+### Weekly promotional trend
 
-This suggests that increased order volume alone does not establish improved financial performance.
+The corrected weekly analysis included all assigned users, including customers with zero night orders.
 
-## 8. Major Business Insights
+| Week | Relative Lift |
+|---|---:|
+| Week 1 | 36.57% |
+| Week 2 | 27.19% |
+| Week 3 | 12.05% |
+| Week 4 | 14.42% |
+| Week 5 | 10.19% |
+| Week 6 | 12.51% |
+| Week 7 | 7.47% |
+| Week 8 | -0.03% |
 
-1. Night delivery generated meaningful customer demand.
-2. Night AOV was lower than daytime AOV.
-3. Night on-time delivery was higher than daytime on-time delivery in the observed dataset.
-4. Night operations remained contribution-negative.
-5. Hyderabad and Gurugram require stronger cost optimization.
-6. Free delivery increased night-order frequency by 14.85%.
-7. The free-delivery group's observed contribution per assigned user was lower.
-8. Weekly promotional lift declined during the observation period.
+The promotional lift declined over the observation period and approached zero in the final observed week.
 
-## 9. Final Business Recommendation
+Weekly comparisons are descriptive and were not individually tested for statistical significance.
 
-**Recommendation: Continue selectively, optimize operations and delay full-scale expansion.**
+**Detailed documentation:**
+- [Experiment Readout](docs/reports/experiment_readout.md)
+- [Experiment Results](docs/reports/experiment_results.csv)
+- [Statistical Results](docs/reports/experiment_statistics.csv)
+- [City Randomization Balance](docs/reports/randomization_city_balance.csv)
+- [Corrected Weekly Experiment](docs/reports/weekly_experiment_corrected.csv)
+- [Weekly Experiment Lift](docs/reports/weekly_experiment_lift.csv)
 
-Zippto should:
+## M5 – Interactive Business Intelligence Dashboard
 
-- Avoid blanket free-delivery promotions.
-- Prioritize operational improvements in Bengaluru and Mumbai.
-- Investigate rider costs and store utilization in Hyderabad and Gurugram.
-- Improve night basket value.
-- Track contribution per order and customer repeat activity.
-- Continue controlled promotional experiments.
+### Live dashboard
 
-The objective should be sustainable incremental demand with positive contribution margins rather than order growth alone.
+[🌐 Open Zippto Night Owl Analytics Dashboard](https://zippto-night-owl-analytics-srfxzf7vdoktdr6nzzyyj6.streamlit.app/)
 
-## 10. Interactive Dashboard
+The interactive dashboard was developed using Streamlit and Plotly.
 
-The Streamlit dashboard includes four sections:
+### Dashboard sections
 
-| Dashboard Section | Main Features |
+| Section | Features |
 |---|---|
-| Overview | KPI cards, AOV, day/night performance and contribution |
-| City Analysis | Net GMV and night contribution comparisons |
-| Experiment Analysis | Treatment lift, statistical results and weekly trends |
+| Overview | KPI cards, day/night order performance, AOV and contribution |
+| City Analysis | Net GMV and night contribution by city |
+| Experiment Analysis | Experiment lift, statistical significance and weekly trend |
 | Operational Costs | Night store cost allocation audit |
 
-**Live application:** [Zippto Night Owl Analytics](https://zippto-night-owl-analytics-srfxzf7vdoktdr6nzzyyj6.streamlit.app/)
+The city selector allows users to filter city-level visualizations.
 
-**Dashboard implementation:** `dashboard/app.py`
+Overall and experiment metrics are displayed as all-city summaries.
 
-The current dashboard uses validated summary values embedded in the application. The city selector filters city-level charts; overall and experiment metrics remain all-city summaries.
+**Source code:** `dashboard/app.py`
 
-## 11. AI Usage and Analytical Judgment
+## M6 – CFO Decision Memo
 
-AI-assisted tools supported code development, analytical exploration, statistical implementation, visualization and documentation.
+### Executive recommendation
 
-Important findings were independently checked using Python, Pandas and statistical validation.
+**Continue night delivery selectively, optimize operations and delay full-scale expansion.**
 
-Key corrections included:
+The analysis identifies two important business findings:
 
-- Distinguishing exact duplicate rows from repeated order IDs.
-- Standardizing timestamps before night/day classification.
-- Correcting store-night fixed cost allocation.
-- Including zero-order assigned users in weekly experiment denominators.
-- Validating experiment assignment timing.
-- Separating statistical significance from business profitability.
+1. Free delivery significantly increased night-order frequency.
+2. Current night operations remain contribution-negative.
 
-AI-generated outputs were treated as suggestions and checked against calculated results.
+### Financial findings
 
-The project documents AI usage, corrections, analytical limitations and independent business judgement in the AI Judgment Report.
+- Day contribution per order: ₹94.88.
+- Night contribution per order: -₹24.36.
+- Night AOV: ₹475.08.
+- Day AOV: ₹575.30.
+- Night refund rate: 2.72%.
+- Day refund rate: 1.81%.
 
-## 12. Repository Structure
+### Strategic recommendations
+
+1. Avoid blanket free-delivery promotions.
+2. Prioritize operational improvement in Bengaluru and Mumbai.
+3. Investigate rider costs and store utilization in Hyderabad and Gurugram.
+4. Improve night basket value.
+5. Monitor contribution per night order and repeat customer behaviour.
+6. Continue controlled experiments to measure sustainable incremental demand.
+
+**Complete CFO Memo:** [Read the CFO Decision Memo](docs/reports/cfo_memo.md)
+
+The CFO memo is also included as M6 in the final project PDF.
+
+## M7 – AI Usage, Judgment and Validation
+
+AI-assisted tools supported parts of the project workflow, including code development, analytical exploration, statistical implementation, visualization and documentation.
+
+Generated code and conclusions were checked against the analysis outputs.
+
+### Important corrections identified
+
+- Exact duplicate rows were distinguished from repeated order IDs.
+- UTC timestamps were converted to IST before night/day classification.
+- Negative refund GMV was retained without reversing its sign again.
+- Night store costs were corrected to use store-night-level allocation.
+- Zero-order assigned customers were included in weekly experiment denominators.
+- Experiment assignment and order timestamps were checked.
+- Statistical significance was distinguished from financial sustainability.
+
+### Independent analytical judgment
+
+Business decisions were based on validated calculations and documented assumptions rather than automatically accepting AI-generated outputs.
+
+**Detailed documentation:** [AI Judgment Report](docs/reports/ai_judgment_report.md)
+
+---
+
+## 4. Final Business Insights
+
+The analysis leads to five central conclusions:
+
+1. Night delivery represented approximately 16.89% of delivered orders since launch.
+2. Night operations generated negative contribution of ₹24.36 per order.
+3. Bengaluru was the strongest night market among the four cities.
+4. Free delivery increased night-order frequency by 14.85%, but did not improve observed contribution per assigned user.
+5. The weekly promotional lift declined and approached zero in the final week.
+
+### Final recommendation
+
+Zippto should not scale night delivery simply to maximize order volume.
+
+The business should focus on profitable incremental demand, operational efficiency, city-specific cost improvements and targeted promotional experimentation.
+
+---
+
+## 5. Repository Structure
 
 ```text
 zippto-night-owl-analytics/
+│
+├── 01_data_quality_audit.ipynb
 │
 ├── dashboard/
 │   └── app.py
@@ -285,96 +415,108 @@ zippto-night-owl-analytics/
 │       ├── store_night_cost_audit.csv
 │       ├── unit_economics_report.md
 │       ├── weekly_experiment_corrected.csv
-│       └── weekly_experiment_lift.csv
+│       ├── weekly_experiment_lift.csv
+│       └── zippto_night_owl_final_report.pdf
 │
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
 
-The detailed order-level financial output is split into two CSV files for repository storage.
+The large order-level financial file is split into two parts for GitHub storage.
 
-## 13. Technology Stack
+The project notebook contains the Python analysis workflow. Supporting calculations and results are documented in the reports folder.
+
+---
+
+## 6. Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Data processing and analysis |
+| Python | Data processing and analytics |
 | Pandas | Data cleaning and aggregation |
-| NumPy | Numerical operations |
+| NumPy | Numerical calculations |
 | SciPy | Statistical testing |
 | Streamlit | Interactive dashboard |
 | Plotly | Data visualization |
 | Google Colab | Analysis environment |
 | GitHub | Version control and documentation |
 
-## 14. Running the Dashboard Locally
+---
+
+## 7. Running the Dashboard Locally
 
 ### Prerequisites
 
 - Python 3.10 or later.
 - Git.
 
-### Installation
-
-Clone the repository:
+### Clone the repository
 
 ```bash
 git clone https://github.com/sineka28/zippto-night-owl-analytics.git
 cd zippto-night-owl-analytics
 ```
 
-Install dependencies:
+### Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Launch the application:
+### Run the application
 
 ```bash
 streamlit run dashboard/app.py
 ```
 
-The dashboard will be available at the local Streamlit address shown in the terminal.
+The dashboard will open at the local Streamlit address displayed in the terminal.
 
-## 15. Project Deliverables
+---
 
-| Deliverable | Status |
-|---|---|
-| M1 – Data Quality Report | Completed |
-| M2 – Unit Economics Report | Completed |
-| M3 – Business Questions and Answers | Completed |
-| M4 – Experiment Readout | Completed |
-| M5 – Interactive Dashboard | Deployed |
-| M6 – CFO Decision Memo | Completed |
-| M7 – AI Judgment Report | Completed |
-
-## 16. Analytical Limitations
+## 8. Analytical Limitations
 
 - The observation period does not establish long-term customer retention.
-- Weekly experiment trends are descriptive.
-- Contribution differences between experiment groups have not been separately tested for statistical significance.
-- The baseline forecast, where applicable, should not be considered a validated predictive model.
-- Dashboard values are summary-level and are not dynamically recalculated from the order-level CSV files.
-- Night profitability does not independently establish incremental profitability compared with a no-night-delivery counterfactual.
+- Weekly experiment comparisons are descriptive and were not individually tested for statistical significance.
+- Contribution differences between experiment groups were not separately tested for statistical significance.
+- Higher order frequency does not automatically establish higher profitability.
+- The analysis does not establish incremental profitability against a no-night-delivery counterfactual.
+- The dashboard presents validated summary-level figures rather than dynamically recalculating every metric from the complete order-level dataset.
+- Financial conclusions depend on the supplied challenge cost assumptions.
 
-All recommendations should be interpreted within these limitations.
+These limitations are considered when interpreting results and making recommendations.
 
-## 17. Final Conclusion
+---
 
-The analysis demonstrates that Zippto's night-delivery initiative generated meaningful demand and that free delivery increased night-order frequency.
+## 9. Final Project Deliverables
 
-However, current night operations remain contribution-negative.
+| Milestone | Deliverable | Status |
+|---|---|---|
+| M1 | Data Quality Report | Completed |
+| M2 | Unit Economics Report | Completed |
+| M3 | Business Questions and Answers | Completed |
+| M4 | Experiment Readout | Completed |
+| M5 | Interactive Dashboard | Deployed |
+| M6 | CFO Decision Memo | Completed |
+| M7 | AI Judgment Report | Completed |
 
-The evidence supports selective continuation, cost optimization and targeted experiments rather than unrestricted expansion.
+---
 
-**The central business lesson: Growth should be measured not only by additional orders, but also by the sustainable contribution those orders generate.**
+## 10. Final Conclusion
+
+The Zippto Night Owl Analytics project demonstrates that late-night delivery can generate meaningful customer demand, but that demand must be evaluated alongside its operational and financial costs.
+
+The free-delivery experiment increased night-order frequency by 14.85%, with strong statistical evidence. However, the current night operating model remained contribution-negative.
+
+The recommended strategy is selective continuation, improved operational efficiency and further controlled experimentation before full-scale expansion.
+
+**The objective is not simply to generate more orders. It is to generate sustainable incremental demand with positive contribution margins.**
 
 ---
 
 **Project:** Zippto Night Owl Analytics  
 **Competition:** India AI Open 2026  
-**Track:** Data Analyst  
+**Track:** Data Analyst (Gen AI)  
 **Development:** Individual Project
 
-**Building data-driven insights for better business decisions.**
+*Building evidence-based insights for better business decisions.*
