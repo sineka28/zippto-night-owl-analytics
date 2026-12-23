@@ -1,0 +1,33 @@
+question_id,question,segment,metric,value,unit,details
+Q1,Delivered orders after cleaning,All cities,Delivered orders,316981.0,orders,
+Q2,Net GMV since launch,Bengaluru,Net GMV,32123771.74,INR,Gross GMV: 32768928.70; Refund GMV: -645156.96
+Q2,Net GMV since launch,Mumbai,Net GMV,29164027.49,INR,Gross GMV: 29750190.00; Refund GMV: -586162.51
+Q2,Net GMV since launch,Gurugram,Net GMV,17017372.66,INR,Gross GMV: 17351666.92; Refund GMV: -334294.26
+Q2,Net GMV since launch,Hyderabad,Net GMV,16815852.52,INR,Gross GMV: 17133019.82; Refund GMV: -317167.30
+Q3,Night share of delivered orders since launch,All cities,Night order share,16.890391,percent,Night orders: 29343
+Q4,Average order value since launch,Night,AOV,475.075972,INR,
+Q4,Average order value since launch,Day,AOV,575.300771,INR,
+Q5,On-time delivery percentage since launch,Night,On-time delivery,80.31217,percent,
+Q5,On-time delivery percentage since launch,Day,On-time delivery,66.584016,percent,
+Q6,Contribution economics since launch,Day,Total contribution,13699481.55,INR,Delivered orders: 144383
+Q6,Contribution economics since launch,Day,Contribution per order,94.88,INR/order,
+Q6,Contribution economics since launch,Night,Total contribution,-714893.05,INR,Delivered orders: 29343; Store costs: 2060800
+Q6,Contribution economics since launch,Night,Contribution per order,-24.36,INR/order,Corrected store-night cost allocation
+Q7,City with most negative night contribution per order,Hyderabad,Contribution per night order,-54.67,INR/order,Worst-performing city
+Q7,City with most negative night contribution per order,Gurugram,Contribution per night order,-53.49,INR/order,
+Q7,City with most negative night contribution per order,Mumbai,Contribution per night order,-12.34,INR/order,
+Q7,City with most negative night contribution per order,Bengaluru,Contribution per night order,-4.69,INR/order,
+Q8,Night repeat rate,All cities,Night repeat rate,85.715879,percent,Night customers: 8968
+Q9,Refund rate since launch,Night,Refund rate,2.718752,percent,
+Q9,Refund rate since launch,Day,Refund rate,1.810398,percent,
+Q10,Duplicate order rows removed,All data,Duplicate rows removed,3685.0,rows,1127 exact duplicate rows were a subset
+Q11,Raw rows originally stamped in UTC,Legacy POS,UTC-stamped rows,102224.0,rows,
+Q12,Free-delivery experiment,Control,Assigned users,20902.0,users,
+Q12,Free-delivery experiment,Free delivery,Assigned users,21098.0,users,
+Q12,Free-delivery experiment,Control,Night orders per assigned user,0.650129,orders/user,
+Q12,Free-delivery experiment,Free delivery,Night orders per assigned user,0.746706,orders/user,
+Q12,Free-delivery experiment,Free delivery vs control,Relative lift,14.854998,percent,
+Q12,Free-delivery experiment,Free delivery vs control,Mean difference,0.09657667,orders/user,
+Q12,Free-delivery experiment,Free delivery vs control,Welch t-test p-value,1.660975e-10,p-value,
+Q12,Free-delivery experiment,Free delivery vs control,95% CI lower bound,0.06696002,orders/user,
+Q12,Free-delivery experiment,Free delivery vs control,95% CI upper bound,0.1261933,orders/user,
