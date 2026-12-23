@@ -1,0 +1,12 @@
+,Metric,Value
+0,Raw order rows,340249
+1,Test rows excluded,917
+2,Non-test rows,339332
+3,Exact duplicate rows,1127
+4,Repeated order IDs,3685
+5,Duplicate rows removed,3685
+6,Final cleaned rows,335647
+7,Remaining duplicate IDs,0
+8,Raw UTC-stamped rows,102224
+9,Unmapped city rows,0
+10,Unmatched refund records,0
