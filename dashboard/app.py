@@ -171,10 +171,9 @@ c2.metric(
 
 c3.metric(
     "Night Contribution / Order",
-    "₹-24.36",
-    delta="-₹24.36",
-    delta_color="inverse"
+    "-₹24.36"
 )
+
 
 c4.metric(
     "Free Delivery Order Lift",
