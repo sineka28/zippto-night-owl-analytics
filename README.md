@@ -16,20 +16,20 @@
 
 ---
 
-## 🚀 Project Links
+# 🚀 Project Links
 
 | Resource | Link |
 |---|---|
 | GitHub Repository | [View Complete Repository](https://github.com/sineka28/zippto-night-owl-analytics) |
 | Python Analysis Notebook | [Open Jupyter Notebook](01_data_quality_audit.ipynb) |
 | Live Streamlit Dashboard | [Open Interactive Dashboard](https://zippto-night-owl-analytics-srfxzf7vdoktdr6nzzyyj6.streamlit.app/) |
-| Final Project Report | [View Final Report (PDF)](docs/reports/zippto_night_owl_final_report%20%281%29.pdf) |
+| Final Project Report | [View Final Submission Report (PDF)](docs/reports/zippto_night_owl_final_report_submission.pdf) |
 | CFO Decision Memo | [Read CFO Memo](docs/reports/cfo_memo.md) |
 | Business Analysis Queries | [View Python/Pandas Queries](docs/reports/analysis_queries.md) |
 
 ---
 
-## 1. Project Overview
+# 1. Project Overview
 
 Zippto, a 10-minute grocery delivery platform, introduced midnight-to-4 AM delivery across four cities: Bengaluru, Mumbai, Gurugram and Hyderabad.
 
@@ -39,9 +39,9 @@ The central business question is:
 
 **Does late-night delivery generate sustainable business value, or does it increase operational losses?**
 
-This project investigates the initiative using Python, Pandas, statistical analysis and interactive visualization.
+This project evaluates the initiative using Python, Pandas, statistical analysis and interactive visualization.
 
-The analysis evaluates:
+The analysis focuses on:
 
 - Night and daytime delivery performance.
 - City-level financial performance.
@@ -52,7 +52,7 @@ The analysis evaluates:
 
 The objective is to help business decision-makers distinguish demand growth from profitable incremental demand.
 
-## 2. Dataset Overview
+# 2. Dataset Overview
 
 The challenge dataset contains 340,249 original order records and supporting customer, store, rider and experiment information.
 
@@ -72,7 +72,7 @@ The original data included duplicate records, inconsistent city names, mixed tim
 
 The challenge data was processed and analysed in Google Colab. Raw challenge data is not redistributed in this repository.
 
-## 3. Analysis Definitions
+# 3. Analysis Definitions
 
 - **Night:** Orders placed between 00:00 and 03:59 IST.
 - **Day:** Orders placed during all other hours.
@@ -133,6 +133,8 @@ To inspect, standardize, clean and validate the supplied dataset before business
 - [Data Cleaning Strategy](docs/data_cleaning_strategy.md)
 - [Data Dictionary](docs/data_dictionary.md)
 
+---
+
 # M2 – Night Delivery Unit Economics
 
 ## Objective
@@ -172,8 +174,8 @@ Fixed night store costs were allocated at the individual store-night level.
 | Night-enabled stores | 16 |
 | Calendar nights | 56 |
 | Eligible store-nights | 896 |
-| Total expected fixed store cost | ₹2,060,800 |
-| Total allocated store cost | ₹2,060,800 |
+| Expected fixed store cost | ₹2,060,800 |
+| Allocated store cost | ₹2,060,800 |
 | Store-nights without orders | 0 |
 | Unallocated zero-order cost | ₹0 |
 
@@ -197,6 +199,8 @@ Bengaluru was closest to night profitability, while Hyderabad recorded the most 
 - [Store-Night Cost Audit CSV](docs/reports/store_night_cost_audit.csv)
 - [Order-Level Financial Data – Part 1](docs/reports/final_financial_orders_part1.csv)
 - [Order-Level Financial Data – Part 2](docs/reports/final_financial_orders_part2.csv)
+
+---
 
 # M3 – Business Questions and Answers
 
@@ -237,6 +241,8 @@ The analysis addresses all 12 business questions provided in the challenge.
 - [Business Questions and Answers](docs/reports/business_questions_answers.md)
 - [Machine-Readable Business Answers](docs/reports/business_answers.csv)
 - [Analysis Queries and Calculation Logic](docs/reports/analysis_queries.md)
+
+---
 
 # M4 – Free-Delivery Experiment Readout
 
@@ -312,6 +318,8 @@ Weekly comparisons are descriptive and were not individually tested for statisti
 - [Corrected Weekly Experiment](docs/reports/weekly_experiment_corrected.csv)
 - [Weekly Experiment Lift](docs/reports/weekly_experiment_lift.csv)
 
+---
+
 # M5 – Interactive Business Intelligence Dashboard
 
 ## Live Dashboard
@@ -334,6 +342,8 @@ The city selector filters city-level charts. Overall KPI and experiment metrics 
 The deployed dashboard presents validated summary-level values embedded in the application rather than dynamically recalculating every metric from the full order-level datasets.
 
 **Dashboard source code:** [dashboard/app.py](dashboard/app.py)
+
+---
 
 # M6 – CFO Decision Memo
 
@@ -367,7 +377,9 @@ The analysis identifies two important findings:
 
 **Complete CFO Decision Memo:** [Read the CFO Memo](docs/reports/cfo_memo.md)
 
-The CFO Decision Memo is also included as M6 in the final project report PDF.
+The CFO Decision Memo is included as a dedicated one-page section in the final project report PDF.
+
+---
 
 # M7 – AI Usage, Judgment and Validation
 
@@ -395,7 +407,7 @@ Business decisions were based on calculated results, validation checks and docum
 - Incorrect denominators can distort experiment results.
 - Statistical significance does not automatically establish commercial profitability.
 - A declining weekly trend does not independently establish a novelty effect.
-- Financial recommendations depend on the supplied cost assumptions.
+- Financial recommendations depend on supplied cost assumptions.
 
 **Detailed documentation:** [AI Judgment Report](docs/reports/ai_judgment_report.md)
 
@@ -452,7 +464,9 @@ zippto-night-owl-analytics/
 │       ├── unit_economics_report.md
 │       ├── weekly_experiment_corrected.csv
 │       ├── weekly_experiment_lift.csv
+│       ├── zippto_night_owl_final_report_submission.pdf
 │       └── zippto_night_owl_final_report (1).pdf
+│           [Superseded previous report copy]
 │
 ├── requirements.txt
 ├── README.md
@@ -462,6 +476,8 @@ zippto-night-owl-analytics/
 The detailed order-level financial output is split into two CSV files for GitHub storage.
 
 The analysis notebook contains the Python workflow. Supporting calculations, validation results and business interpretations are documented in the reports folder.
+
+**Final report to use for competition submission:** `zippto_night_owl_final_report_submission.pdf`
 
 ---
 
