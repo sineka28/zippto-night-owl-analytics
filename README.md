@@ -11,24 +11,25 @@
 **Competition:** India AI Open 2026  
 **Track:** Data Analyst (Gen AI)  
 **Development:** Individual Project  
-**Analysis Period:** 28 September 2026 – 22 November 2026
+**Analysis Period:** 28 September 2026 – 22 November 2026  
+**Cities:** Bengaluru, Mumbai, Gurugram and Hyderabad
 
 ---
 
-# 🚀 Project Links
+## 🚀 Project Links
 
 | Resource | Link |
 |---|---|
-| GitHub Repository | [View Source Code](https://github.com/sineka28/zippto-night-owl-analytics) |
+| GitHub Repository | [View Complete Repository](https://github.com/sineka28/zippto-night-owl-analytics) |
+| Python Analysis Notebook | [Open Jupyter Notebook](01_data_quality_audit.ipynb) |
 | Live Streamlit Dashboard | [Open Interactive Dashboard](https://zippto-night-owl-analytics-srfxzf7vdoktdr6nzzyyj6.streamlit.app/) |
-| Final Project Report | [View Final Report (PDF)](https://github.com/sineka28/zippto-night-owl-analytics/blob/main/docs/reports/zippto_night_owl_final_report%20%281%29.pdf) |
+| Final Project Report | [View Final Report (PDF)](docs/reports/zippto_night_owl_final_report%20%281%29.pdf) |
 | CFO Decision Memo | [Read CFO Memo](docs/reports/cfo_memo.md) |
-| Python Analysis Notebook | [Open Analysis Notebook](01_data_quality_audit.ipynb) |
-| Analysis Queries | [View Calculation Documentation](docs/reports/analysis_queries.md) |
+| Business Analysis Queries | [View Python/Pandas Queries](docs/reports/analysis_queries.md) |
 
 ---
 
-# 1. Project Overview
+## 1. Project Overview
 
 Zippto, a 10-minute grocery delivery platform, introduced midnight-to-4 AM delivery across four cities: Bengaluru, Mumbai, Gurugram and Hyderabad.
 
@@ -38,9 +39,9 @@ The central business question is:
 
 **Does late-night delivery generate sustainable business value, or does it increase operational losses?**
 
-This project evaluates the initiative using Python, Pandas, statistical analysis and interactive visualizations.
+This project investigates the initiative using Python, Pandas, statistical analysis and interactive visualization.
 
-The analysis focuses on:
+The analysis evaluates:
 
 - Night and daytime delivery performance.
 - City-level financial performance.
@@ -51,7 +52,7 @@ The analysis focuses on:
 
 The objective is to help business decision-makers distinguish demand growth from profitable incremental demand.
 
-# 2. Dataset Overview
+## 2. Dataset Overview
 
 The challenge dataset contains 340,249 original order records and supporting customer, store, rider and experiment information.
 
@@ -69,9 +70,9 @@ The challenge dataset contains 340,249 original order records and supporting cus
 
 The original data included duplicate records, inconsistent city names, mixed timestamp formats, test orders and refund transactions.
 
-The challenge data was processed and analyzed in Google Colab. Raw challenge data is not redistributed in this repository.
+The challenge data was processed and analysed in Google Colab. Raw challenge data is not redistributed in this repository.
 
-# 3. Analysis Definitions
+## 3. Analysis Definitions
 
 - **Night:** Orders placed between 00:00 and 03:59 IST.
 - **Day:** Orders placed during all other hours.
@@ -114,7 +115,7 @@ To inspect, standardize, clean and validate the supplied dataset before business
 | Raw UTC-stamped rows | 102,224 |
 | Remaining duplicate order IDs | 0 |
 
-**Important:** The 1,127 exact duplicate rows were a subset of the 3,685 repeated order IDs. They were not added again when calculating duplicate rows removed.
+**Important:** The 1,127 exact duplicate rows were a subset of the 3,685 repeated order IDs. They were not counted again when calculating duplicate rows removed.
 
 ### Final cleaned status distribution
 
@@ -171,8 +172,8 @@ Fixed night store costs were allocated at the individual store-night level.
 | Night-enabled stores | 16 |
 | Calendar nights | 56 |
 | Eligible store-nights | 896 |
-| Total fixed store cost | ₹2,060,800 |
-| Store-nights with orders | 896 |
+| Total expected fixed store cost | ₹2,060,800 |
+| Total allocated store cost | ₹2,060,800 |
 | Store-nights without orders | 0 |
 | Unallocated zero-order cost | ₹0 |
 
@@ -243,6 +244,16 @@ The analysis addresses all 12 business questions provided in the challenge.
 
 To evaluate whether free delivery increased night-order frequency among randomly assigned customers and whether the additional demand improved financial performance.
 
+### Experiment design and timing validation
+
+- Total assigned customers: 42,000.
+- Control group: 20,902 users.
+- Free-delivery group: 21,098 users.
+- Assignment timestamp: 28 September 2026, 00:00 IST.
+- Earliest observed order: 28 September 2026, 00:00:28 IST.
+
+All observed orders occurred after the recorded assignment timestamp.
+
 ### Experiment group comparison
 
 | Metric | Control | Free Delivery |
@@ -255,16 +266,17 @@ To evaluate whether free delivery increased night-order frequency among randomly
 | Day orders per assigned user | 3.4213 | 3.4539 |
 | Night AOV | ₹474.54 | ₹475.54 |
 | Day AOV | ₹574.03 | ₹576.54 |
-| Contribution per assigned user | ₹316.41 | ₹301.97 |
+| Total contribution per assigned user | ₹316.41 | ₹301.97 |
 | Night contribution per assigned user | -₹7.26 | -₹26.69 |
+| Night contribution per night order | -₹11.17 | -₹35.74 |
 
 ### Statistical findings
 
 | Statistical Measure | Result |
 |---|---:|
 | Relative lift in night-order frequency | 14.85% |
-| Mean difference | 0.0966 orders per assigned user |
-| Welch's t-test p-value | 1.66 × 10⁻¹⁰ |
+| Mean difference | 0.096577 orders per assigned user |
+| Welch's t-test p-value | 1.660975 × 10⁻¹⁰ |
 | 95% confidence interval | 0.06696–0.12619 |
 | City randomization balance p-value | 0.4925 |
 
@@ -276,16 +288,16 @@ However, the free-delivery group had lower observed contribution per assigned us
 
 The corrected weekly analysis included all assigned users, including customers with zero night orders.
 
-| Week | Relative Lift |
+| Week Starting | Relative Lift |
 |---|---:|
-| Week 1 | 36.57% |
-| Week 2 | 27.19% |
-| Week 3 | 12.05% |
-| Week 4 | 14.42% |
-| Week 5 | 10.19% |
-| Week 6 | 12.51% |
-| Week 7 | 7.47% |
-| Week 8 | -0.03% |
+| 28 September 2026 | 36.57% |
+| 05 October 2026 | 27.19% |
+| 12 October 2026 | 12.05% |
+| 19 October 2026 | 14.42% |
+| 26 October 2026 | 10.19% |
+| 02 November 2026 | 12.51% |
+| 09 November 2026 | 7.47% |
+| 16 November 2026 | -0.03% |
 
 The promotional lift declined during the observation period and approached zero in the final observed week.
 
@@ -317,7 +329,7 @@ The interactive dashboard was developed using Streamlit and Plotly.
 | Experiment Analysis | Experiment lift, statistical results and weekly trends |
 | Operational Costs | Night store cost allocation audit |
 
-The city selector filters the city-level charts. Overall and experiment metrics remain all-city summaries.
+The city selector filters city-level charts. Overall KPI and experiment metrics remain all-city summaries.
 
 The deployed dashboard presents validated summary-level values embedded in the application rather than dynamically recalculating every metric from the full order-level datasets.
 
@@ -338,6 +350,7 @@ The analysis identifies two important findings:
 
 - Day contribution per order: ₹94.88.
 - Night contribution per order: -₹24.36.
+- Night total contribution: -₹714,893.05.
 - Night AOV: ₹475.08.
 - Day AOV: ₹575.30.
 - Night refund rate: 2.72%.
@@ -349,18 +362,18 @@ The analysis identifies two important findings:
 2. Prioritize operational improvements in Bengaluru and Mumbai.
 3. Investigate rider costs and store utilization in Hyderabad and Gurugram.
 4. Improve night basket value.
-5. Monitor contribution per night order and customer repeat activity.
+5. Monitor contribution per night order alongside order growth.
 6. Continue controlled experiments to measure sustainable incremental demand.
 
 **Complete CFO Decision Memo:** [Read the CFO Memo](docs/reports/cfo_memo.md)
 
-The CFO Decision Memo is also included in Section 9 of the final project report PDF.
+The CFO Decision Memo is also included as M6 in the final project report PDF.
 
 # M7 – AI Usage, Judgment and Validation
 
-AI-assisted tools supported parts of the project workflow, including code development, analytical exploration, statistical implementation, visualization and documentation.
+AI-assisted tools supported parts of the project workflow, including code development, analytical exploration, statistical implementation, dashboard development and documentation.
 
-Generated code and conclusions were checked against the project analysis outputs.
+Generated code and conclusions were checked against project analysis outputs.
 
 ### Important analytical corrections
 
@@ -375,6 +388,14 @@ Generated code and conclusions were checked against the project analysis outputs
 ### Independent analytical judgment
 
 Business decisions were based on calculated results, validation checks and documented assumptions rather than automatically accepting AI-generated outputs.
+
+### AI limitations
+
+- Generated code can contain incorrect calculations or aggregation logic.
+- Incorrect denominators can distort experiment results.
+- Statistical significance does not automatically establish commercial profitability.
+- A declining weekly trend does not independently establish a novelty effect.
+- Financial recommendations depend on the supplied cost assumptions.
 
 **Detailed documentation:** [AI Judgment Report](docs/reports/ai_judgment_report.md)
 
