@@ -464,7 +464,6 @@ zippto-night-owl-analytics/
 │       ├── unit_economics_report.md
 │       ├── weekly_experiment_corrected.csv
 │       ├── weekly_experiment_lift.csv
-│       ├── zippto_night_owl_final_report_submission.pdf
 │       └── zippto_night_owl_final_report_submission.pdf
 │
 ├── requirements.txt
